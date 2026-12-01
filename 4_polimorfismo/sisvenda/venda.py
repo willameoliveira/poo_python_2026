@@ -5,11 +5,15 @@ from pagamento import Pagamento
 
 class Venda:
 
+    _ultimo_id = 0
+
     def __init__(self, data_venda:datetime = datetime.now()):
         self._valor_total = 0.0
         self._data_venda = data_venda
         self._itens: list[Item_Venda] = []
         self._pagamento: Pagamento = None
+        Venda._ultimo_id += 1
+        self._id = Venda._ultimo_id
     
     @property
     def itens(self):
@@ -45,7 +49,8 @@ class Venda:
         self._pagamento = pagamento
 
         string = "\n========== COMPROVANTE =========="
-        string += f"\nVenda: {self._data_venda.strftime('%d/%m/%Y %H:%M:%S')}"
+        string += f"\nVenda: {self._id}"
+        string += f"\nData: {self._data_venda.strftime('%d/%m/%Y %H:%M:%S')}"
         string += "\n---------------------------------"
 
         for item in self._itens:

@@ -12,10 +12,13 @@ venda1.adicionar_item(produto=produto3, quantidade=3)
 
 print(venda1.finalizar_venda(pagamento=PagamentoDebito()))
 
-venda1.remover_item(produto=produto2)
-print(venda1.finalizar_venda(pagamento=PagamentoDebito()))
+#venda1.remover_item(produto=produto2)
+#print(venda1.finalizar_venda(pagamento=PagamentoDebito()))
 
-pagamentos = [PagamentoPix(), PagamentoDinheiro(), PagamentoCartao()]
+#print(venda1.finalizar_venda(PagamentoDebito()))
 
-for pagamento in pagamentos:
-    print(venda1.finalizar_venda(pagamento))
+venda2 = Venda()
+venda2.adicionar_item(produto=produto1, quantidade=1)
+venda2.adicionar_item(produto=produto2, quantidade=4)
+
+print(venda2.finalizar_venda(PagamentoPix()))
